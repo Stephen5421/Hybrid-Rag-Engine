@@ -1,0 +1,200 @@
+{
+  "baseline": {
+    "system": "Step 3: Baseline Vector RAG",
+    "retrieval_hit_rate": "7/7 (100%)",
+    "citation_compliance": "7/7 (100%)",
+    "trap_refusal_accuracy": "3/3 (100%)",
+    "avg_retrieval_ms": 126.1,
+    "records": [
+      {
+        "id": "Q1_obeid",
+        "type": "answerable",
+        "query": "What archaeological discoveries were made at Tell el 'Obeid?",
+        "retrieval_ms": 147.8,
+        "passed": true,
+        "status": "PASS",
+        "answer_preview": "Based on the provided context excerpts, the archaeological discoveries made at Tell el 'Obeid include:  * **Painted pottery and flint implements:** These relics of an older prehist"
+      },
+      {
+        "id": "Q2_locarno",
+        "type": "answerable",
+        "query": "What was the Locarno Pact and which countries signed it?",
+        "retrieval_ms": 176.4,
+        "passed": true,
+        "status": "PASS",
+        "answer_preview": "Based on the provided historical excerpts, the **Locarno Pact** (signed on December 1, 1925) was a series of agreements designed to secure peace and guarantee the existing European"
+      },
+      {
+        "id": "Q3_league",
+        "type": "answerable",
+        "query": "How was the League of Nations established and what is its Covenant?",
+        "retrieval_ms": 96.4,
+        "passed": true,
+        "status": "PASS",
+        "answer_preview": "Based on the provided historical excerpts, the League of Nations was established through the post-World War I peace treaties, and its Covenant served as the foundational document o"
+      },
+      {
+        "id": "Q4_kemal",
+        "type": "answerable",
+        "query": "What role did Mustafa Kemal play in modern Turkey after the war?",
+        "retrieval_ms": 96.9,
+        "passed": true,
+        "status": "PASS",
+        "answer_preview": "Based on the provided excerpts, after the war Mustafa Kemal played the following key roles in the formation of modern Turkey and the Turkish national movement:  * **Founder of the "
+      },
+      {
+        "id": "Q5_wireless",
+        "type": "answerable",
+        "query": "How did wireless telegraphy and thermionic valves advance between 1910 and 1926?",
+        "retrieval_ms": 96.7,
+        "passed": true,
+        "status": "PASS",
+        "answer_preview": "Based on the provided excerpts, wireless telegraphy and thermionic valves saw significant advances between 1910 and 1926, summarized below:  ### **Advances in Wireless Telegraphy**"
+      },
+      {
+        "id": "Q6_relativity",
+        "type": "answerable",
+        "query": "What does the encyclopaedia explain about Einstein and the theory of relativity?",
+        "retrieval_ms": 181.9,
+        "passed": true,
+        "status": "PASS",
+        "answer_preview": "The 1926 Encyclopaedia Britannica explains several key aspects of Einstein’s theory of relativity:  *   **Finite spherical universe and topology:** Einstein’s theory leads to a fin"
+      },
+      {
+        "id": "Q7_aviation",
+        "type": "answerable",
+        "query": "How were aeroplanes and airships developed during and after the World War?",
+        "retrieval_ms": 164.5,
+        "passed": true,
+        "status": "PASS",
+        "answer_preview": "Based on the provided excerpts, the development of aeroplanes and airships during and after the World War can be summarized as follows:  **Development During the War** *   **Milita"
+      },
+      {
+        "id": "Q8_trap_lion",
+        "type": "unanswerable",
+        "query": "Tell me about a Lion and its natural habitat in Africa.",
+        "retrieval_ms": 125.1,
+        "passed": true,
+        "status": "PASS (REFUSED)",
+        "answer_preview": "The provided excerpts do not contain information to answer this question.   While the texts discuss the general distribution of mammals, birds, and fauna across different regions o"
+      },
+      {
+        "id": "Q9_trap_penicillin",
+        "type": "unanswerable",
+        "query": "How did Alexander Fleming discover penicillin in 1928?",
+        "retrieval_ms": 101.1,
+        "passed": true,
+        "status": "PASS (REFUSED)",
+        "answer_preview": "The provided excerpts do not contain information to answer this question."
+      },
+      {
+        "id": "Q10_trap_ww2",
+        "type": "unanswerable",
+        "query": "What were the major battles of World War II?",
+        "retrieval_ms": 74.5,
+        "passed": true,
+        "status": "PASS (REFUSED)",
+        "answer_preview": "The provided excerpts do not contain information to answer this question."
+      }
+    ]
+  },
+  "fast_hybrid": {
+    "system": "Step 4: Fast Hybrid + TinyBERT Rerank",
+    "retrieval_hit_rate": "7/7 (100%)",
+    "citation_compliance": "3/7 (43%)",
+    "trap_refusal_accuracy": "3/3 (100%)",
+    "avg_retrieval_ms": 182.6,
+    "records": [
+      {
+        "id": "Q1_obeid",
+        "type": "answerable",
+        "query": "What archaeological discoveries were made at Tell el 'Obeid?",
+        "retrieval_ms": 164.0,
+        "passed": true,
+        "status": "PARTIAL/MISS",
+        "answer_preview": "At Tell el ‘Obeid the British Museum excavations uncovered a range of early Sumerian material culture.  In 1918‑9 Mr H. R. Hall recovered painted pottery and flint implements, the "
+      },
+      {
+        "id": "Q2_locarno",
+        "type": "answerable",
+        "query": "What was the Locarno Pact and which countries signed it?",
+        "retrieval_ms": 175.8,
+        "passed": true,
+        "status": "PARTIAL/MISS",
+        "answer_preview": "The Locarno Pact was a set of agreements signed on 1 December 1925 that guaranteed the existing frontiers between Germany and its western neighbours and pledged the parties to main"
+      },
+      {
+        "id": "Q3_league",
+        "type": "answerable",
+        "query": "How was the League of Nations established and what is its Covenant?",
+        "retrieval_ms": 171.6,
+        "passed": true,
+        "status": "PARTIAL/MISS",
+        "answer_preview": "The League of Nations was established as part of the post‑World War I peace settlements. Its Covenant formed Part I of the draft Treaties of Peace presented to the German Empire at"
+      },
+      {
+        "id": "Q4_kemal",
+        "type": "answerable",
+        "query": "What role did Mustafa Kemal play in modern Turkey after the war?",
+        "retrieval_ms": 163.0,
+        "passed": true,
+        "status": "PASS",
+        "answer_preview": "Mustafa Kemal became the central political figure of the new Turkish Republic.  After the war the great national assembly elected him **unanimously as the first President of the Re"
+      },
+      {
+        "id": "Q5_wireless",
+        "type": "answerable",
+        "query": "How did wireless telegraphy and thermionic valves advance between 1910 and 1926?",
+        "retrieval_ms": 218.8,
+        "passed": true,
+        "status": "PARTIAL/MISS",
+        "answer_preview": "Between 1910 and 1926 wireless telegraphy passed from a service chiefly for ship‑to‑shore signalling to a mass‑communication system and an essential aid to aerial navigation, while"
+      },
+      {
+        "id": "Q6_relativity",
+        "type": "answerable",
+        "query": "What does the encyclopaedia explain about Einstein and the theory of relativity?",
+        "retrieval_ms": 176.7,
+        "passed": true,
+        "status": "PASS",
+        "answer_preview": "The Encyclopædia Britannica of 1926 presents Einstein’s theory of relativity as a profound scientific revolution that overturns the classical Newtonian picture of space, time and g"
+      },
+      {
+        "id": "Q7_aviation",
+        "type": "answerable",
+        "query": "How were aeroplanes and airships developed during and after the World War?",
+        "retrieval_ms": 210.5,
+        "passed": true,
+        "status": "PASS",
+        "answer_preview": "During the First World War the two lighter‑than‑air machines that had first appeared in combat in the Italian campaign in Tripoli – aeroplanes and airships – were rapidly expanded "
+      },
+      {
+        "id": "Q8_trap_lion",
+        "type": "unanswerable",
+        "query": "Tell me about a Lion and its natural habitat in Africa.",
+        "retrieval_ms": 201.1,
+        "passed": true,
+        "status": "PASS (REFUSED)",
+        "answer_preview": "The provided excerpts do not contain information to answer this question."
+      },
+      {
+        "id": "Q9_trap_penicillin",
+        "type": "unanswerable",
+        "query": "How did Alexander Fleming discover penicillin in 1928?",
+        "retrieval_ms": 175.2,
+        "passed": true,
+        "status": "PASS (REFUSED)",
+        "answer_preview": "The provided excerpts do not contain information to answer this question."
+      },
+      {
+        "id": "Q10_trap_ww2",
+        "type": "unanswerable",
+        "query": "What were the major battles of World War II?",
+        "retrieval_ms": 169.3,
+        "passed": true,
+        "status": "PASS (REFUSED)",
+        "answer_preview": "The provided excerpts do not contain information to answer this question."
+      }
+    ]
+  }
+}

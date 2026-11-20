@@ -1,0 +1,29 @@
+# Secrets & Environment Variables
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python Virtual Environments & Cache
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Raw Corpus & Generated Indexes (Rebuilt locally via ingest.py & embed_index.py)
+data/raw_pdfs/*.pdf
+data/processed_chunks.json
+storage/chroma_db/
+storage/flashrank_cache/
+storage/*.pkl
+storage/*.sqlite3
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
