@@ -2,8 +2,6 @@
 
 An end-to-end, production-style **Retrieval-Augmented Generation (RAG)** system built from scratch in Python without heavy orchestration wrappers. Indexed on the **Three New Supplementary Volumes of the 1926 *Encyclopaedia Britannica* (13th Edition)**—covering global history, science, aviation, archaeology, and politics from **1910 to 1926**—this project benchmarks a naive vector baseline against a sub-70 ms CPU hybrid retrieval and reranking pipeline.
 
- *
-
 ## Architecture Overview
 
 ```
@@ -32,8 +30,6 @@ An end-to-end, production-style **Retrieval-Augmented Generation (RAG)** system 
              [Grounded Answer + Citations]   ──►
 ```
 
- *
-
 ## Key Engineering Highlights
 
 *   **Historical OCR Ingestion (`src/ingest.py`):** Extracts text page-by-page using `PyMuPDF` while preserving `source_file` and `page_number` metadata. Includes regex de-hyphenation (`(\w+)-\n(\w+)`), `<80`\-character filtering to skip engraving plates/blank leaves, and recursive semantic boundary splitting (`1,500` chars with `200`\-char sliding overlap).
@@ -44,8 +40,6 @@ An end-to-end, production-style **Retrieval-Augmented Generation (RAG)** system 
     *   **Cross-Encoder Reranking & Confidence Gate:** Uses quantized `ms-marco-TinyBERT-L-2-v2` to filter out noisy illustration captions and skips the LLM call completely when top relevance falls below `0.15`.
 *   **Multi-Provider LLM Resilience:** Routes generation through a local **FreeLLMAPI** gateway (`http://127.0.0.1:31415/v1`) with instant `max_retries=0` failover to **Groq** (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `llama-3.1-8b-instant`) and **Google Gemini** (`gemini-3.8-flash`).
 *   **Automated Evaluation & Citation UI (`src/evaluate.py`, `src/app.py`):** Benchmarks Baseline vs. Fast Hybrid RAG across a 10-question golden test set (7 historical queries + 3 post-1926/out-of-scope traps) and exposes an interactive Streamlit chat interface with expandable source excerpts and latency telemetry.
-
- *
 
 ## Project Structure
 
@@ -66,8 +60,6 @@ RAG/
 ├── requirements.txt            # Python dependencies
 └── README.md
 ```
-
- *
 
 ## Quickstart & Setup
 
@@ -110,8 +102,6 @@ python src\fast_hybrid_rag.py
 python src\evaluate.py
 streamlit run src\app.py
 ```
-
- *
 
 ## Key Engineering Lessons & Fixes
 
