@@ -1,10 +1,12 @@
-# 1926 Encyclopaedia Britannica — Low-Latency Hybrid RAG Engine
+# Hybrid RAG Engine: Sub-70ms Retrieval with INT8 Embeddings, CSC-BM25 & Reranking
+
+> **A zero-framework, end-to-end Retrieval-Augmented Generation (RAG) system** engineered in Python—combining INT8-quantized dense embeddings, a vectorized SciPy CSC-BM25 sparse index, Reciprocal Rank Fusion (RRF), TinyBERT cross-encoder reranking, and a zero-token Confidence Gate. Benchmarked across 3,000+ pages of the *1926 Encyclopaedia Britannica (13th Edition Supplementary Volumes)*.
 
 An end-to-end, production-style **Retrieval-Augmented Generation (RAG)** system built from scratch in Python without heavy orchestration wrappers. Indexed on the **Three New Supplementary Volumes of the 1926 *Encyclopaedia Britannica* (13th Edition)**—covering global history, science, aviation, archaeology, and politics from **1910 to 1926**—this project benchmarks a naive vector baseline against a sub-70 ms CPU hybrid retrieval and reranking pipeline.
 
 ## Architecture Overview
 
-```
+```scss
 [Raw 1926 PDFs] ──► PyMuPDF Page Extraction + OCR De-Hyphenation + Recursive Overlap Splitting
                           │
             ┌─────────────┴─────────────┐
@@ -33,17 +35,21 @@ An end-to-end, production-style **Retrieval-Augmented Generation (RAG)** system 
 ## Key Engineering Highlights
 
 *   **Historical OCR Ingestion (`src/ingest.py`):** Extracts text page-by-page using `PyMuPDF` while preserving `source_file` and `page_number` metadata. Includes regex de-hyphenation (`(\w+)-\n(\w+)`), `<80`\-character filtering to skip engraving plates/blank leaves, and recursive semantic boundary splitting (`1,500` chars with `200`\-char sliding overlap).
+    
 *   **Sub-70 ms CPU Hybrid Retrieval (`src/fast_hybrid_rag.py`):**
+    
     *   **INT8 Dynamic Quantization:** Compresses `BAAI/bge-small-en-v1.5` linear layers on CPU with an in-memory query embedding cache.
     *   **Vectorized SciPy CSC-BM25:** Precomputes Okapi BM25 term weights into a Compressed Sparse Column matrix for `~1–2 ms` exact keyword lookups (catching proper nouns like *Mustafa Kemal*, *Locarno Pact*, and *Tell el 'Obeid*).
     *   **Parallel Execution & RRF:** Runs dense vector search and sparse BM25 concurrently via `ThreadPoolExecutor` and merges rankings via Reciprocal Rank Fusion ($k=60$).
     *   **Cross-Encoder Reranking & Confidence Gate:** Uses quantized `ms-marco-TinyBERT-L-2-v2` to filter out noisy illustration captions and skips the LLM call completely when top relevance falls below `0.15`.
 *   **Multi-Provider LLM Resilience:** Routes generation through a local **FreeLLMAPI** gateway (`http://127.0.0.1:31415/v1`) with instant `max_retries=0` failover to **Groq** (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `llama-3.1-8b-instant`) and **Google Gemini** (`gemini-3.8-flash`).
+    
 *   **Automated Evaluation & Citation UI (`src/evaluate.py`, `src/app.py`):** Benchmarks Baseline vs. Fast Hybrid RAG across a 10-question golden test set (7 historical queries + 3 post-1926/out-of-scope traps) and exposes an interactive Streamlit chat interface with expandable source excerpts and latency telemetry.
+    
 
 ## Project Structure
 
-```
+```graphql
 RAG/
 ├── data/
 │   └── raw_pdfs/               # Place the 3 Archive.org 1926 Britannica PDFs here
