@@ -13,7 +13,7 @@ from rank_bm25 import BM25Okapi
 from sentence_transformers import SentenceTransformer
 
 # Anchored to your Windows project directory
-PROJECT_ROOT = Path(r"C:\Users\steph\Desktop\Interview Practice Projects\RAG")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 ENV_PATH = PROJECT_ROOT / ".env"
 CHUNKS_PATH = PROJECT_ROOT / "data" / "processed_chunks.json"
 CHROMA_DIR = PROJECT_ROOT / "storage" / "chroma_db"

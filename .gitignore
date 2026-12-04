@@ -14,13 +14,14 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 
-# Raw Corpus & Generated Indexes (Rebuilt locally via ingest.py & embed_index.py)
+# Raw Corpus & Generated Indexes / Artifacts (Rebuilt locally)
 data/raw_pdfs/*.pdf
-data/processed_chunks.json
+data/*.json
 storage/chroma_db/
 storage/flashrank_cache/
 storage/*.pkl
 storage/*.sqlite3
+storage/*.db
 
 # OS & Editor Artifacts
 .DS_Store
